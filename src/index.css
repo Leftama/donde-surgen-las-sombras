@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Courier New", Courier, monospace;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+@layer base {
+  :root {
+    --background: 240 10% 2%; /* #050505 */
+    --foreground: 171 100% 50%; /* #00ffcc */
+    --card: 0 0% 0%; /* #000000 */
+    --card-foreground: 171 100% 50%; /* #00ffcc */
+    --popover: 0 0% 5%;
+    --popover-foreground: 171 100% 50%;
+    --primary: 0 100% 50%; /* #ff0000 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 3%; /* #080808 */
+    --secondary-foreground: 0 100% 50%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 100% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 100% 10%; /* #330000 approx */
+    --input: 0 0% 10%;
+    --ring: 0 100% 50%;
+    --radius: 0px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+  body {
+    @apply bg-[#050505] text-[#00ffcc];
+    font-family: var(--font-mono);
+  }
+}
+
+.terminal-bg {
+  background-color: #050505;
+  background-image: 
+    linear-gradient(rgba(0, 255, 204, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 204, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.header-gradient {
+  background: linear-gradient(90deg, #000, #0a0a0a);
+}
+
+.progress-glow {
+  box-shadow: 0 0 10px #ff0000;
+}
+
+.nav-item {
+  @apply border border-[#1a1a1a] p-3 text-[12px] uppercase transition-all duration-300 flex items-center gap-2;
+}
+
+.nav-item.active {
+  @apply bg-red-500/10 border-[#ff0000] text-[#ff0000];
+}
+
+.nav-item.locked {
+  @apply opacity-40 cursor-not-allowed;
+}
+
+.hero-title {
+  @apply font-serif italic text-3xl text-zinc-100 border-l-4 border-[#ff0000] pl-4 mb-4;
+}
+
+.profile-card {
+  @apply bg-[#00ffcc]/[0.02] border border-[#00ffcc]/20 p-5 flex gap-5;
+}
+
+.avatar-missing {
+  @apply w-[120px] h-[120px] bg-[#111] border border-[#ff0000] relative;
+}
+
+.avatar-missing::after {
+  content: 'MISSING';
+  @apply absolute bottom-0 w-full bg-[#ff0000] text-black text-[10px] text-center font-bold;
+}
+
+.terminal-box {
+  @apply bg-black border border-zinc-700 p-4 text-[13px] leading-relaxed text-[#00ffcc] shadow-[inset_0_0_15px_rgba(0,255,204,0.1)];
+}
+
+.terminal-cursor {
+  @apply inline-block w-2 h-4 bg-[#00ffcc] animate-pulse ml-1;
+}
+
+.btn-hack {
+  @apply bg-[#ff0000] text-white border-none py-2 px-5 font-bold uppercase tracking-[2px] transition-all shadow-[0_0_15px_rgba(255,0,0,0.3)] hover:scale-105 active:scale-95;
+}
+
+.tag-terminal {
+  @apply inline-block py-0.5 px-2 border border-[#00ffcc] text-[10px] mr-1 uppercase;
+}
+
+.scanline {
+  @apply fixed inset-0 pointer-events-none z-50;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 255, 204, 0.03) 50%,
+    transparent 100%
+  );
+  background-size: 100% 4px;
+  animation: scanlines 10s linear infinite;
+}
+
+@keyframes scanlines {
+  from { background-position: 0 0; }
+  to { background-position: 0 100%; }
+}
+
+.obscuritas-symbol {
+  @apply fixed bottom-10 right-10 w-24 h-24 opacity-10 pointer-events-none;
+}
+
+.medallion-symbol {
+  width: 64px;
+  height: 64px;
+  border: 2px solid gold;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #ffd700 0%, #8b7500 100%);
+  color: black;
+  font-family: serif;
+  font-weight: bold;
+  font-size: 8px;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.scythe-icon {
+  width: 24px;
+  height: 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C30010' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 22L20 2'/%3E%3Cpath d='M20 2c3.5 0 6 2.5 6 6 0 5-6 10-14 10a12 12 0 0 1-6-2'/%3E%3C/svg%3E");
+  background-size: contain;
+}
